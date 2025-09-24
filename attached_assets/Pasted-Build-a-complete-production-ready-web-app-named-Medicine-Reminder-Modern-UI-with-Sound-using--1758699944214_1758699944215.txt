@@ -1,0 +1,43 @@
+Build a complete, production-ready web app named "Medicine Reminder — Modern UI (with Sound)" using HTML, TailwindCSS, and vanilla JavaScript. The project must run in Replit's HTML/CSS/JS environment and be client-side only.
+
+Deliver these files: index.html, style.css (Tailwind + small custom CSS), script.js, README.md. Keep code modular, well-commented, and accessible.
+
+UI & UX
+1. Modern, mobile-first design using Tailwind utility classes (no paid components).  
+2. Top header with a large digital clock (HH:MM:SS) and an AM/PM toggle.  
+3. Center form to add reminders: Medicine name (required), Time (required), Notes (optional), Photo upload (accept image/* and capture on mobile), Repeat (None/Daily), and a Save button. Show image preview before saving.  
+4. Reminders shown as elegant cards (grid on desktop, single column on mobile). Card shows circular medicine photo, name, time, repeat badge, notes, and action buttons: Snooze (5 min), Enable/Disable, Edit, Delete.  
+5. Provide global sound controls: Master volume slider (0–100), Mute toggle, and test-sound button.
+
+Core features & behavior
+1. Persist reminders in localStorage. Support import/export JSON backup.  
+2. Compare reminders to current time every second (match hours:minutes; include seconds option if user toggles).  
+3. When a reminder triggers:
+   - Play an alarm sound (use a free public URL, e.g., https://actions.google.com/sounds/v1/alarms/alarm_clock.ogg).  
+   - Show an in-app modal with big photo, medicine name, notes, and two buttons: Snooze (5 min) and Dismiss.  
+   - Show a browser Notification (Notification API) with photo as icon where supported; if permission denied or unsupported, fallback to in-app modal + alert().  
+   - Visually highlight the triggered card (glow + subtle animation).  
+4. Snooze sets the reminder for +5 minutes (show snoozed label). Dismissing stops current alert for that occurrence. For recurring reminders, keep next occurrence.  
+5. Allow editing reminders. Photo can be re-uploaded when editing.  
+6. Option to set reminders as recurring daily.
+
+Sound specifics
+1. Include alarm sound playback with control over volume; respect user's mute toggle.  
+2. Preload the audio and handle autoplay policies (play only after a user interaction or using the notification/modal).  
+3. Provide a short test-sound button in settings to verify volume and sound.  
+4. Use the Notification API with audio playing as fallback if the browser disallows audio until user gestures.
+
+Progressive features (optional, but include explanation in README)
+1. Register a basic service worker to enable notifications when the tab is not focused (explain Replit preview limitations and how to host securely for full functionality).  
+2. Provide an export/import JSON button to backup and restore reminders.
+
+Accessibility & polish
+1. Keyboard accessible form and buttons, proper labels, ARIA attributes for modal and alerts.  
+2. Small toast messages for success/error (no external libraries).  
+3. Mobile camera capture for photos where supported.  
+4. Keep external dependencies minimal — Tailwind only (via CDN) and vanilla JS.
+
+README
+- Explain how to run in Replit (create HTML/CSS/JS repl, paste files), grant Notification permission, test steps (add a reminder 1–2 minutes ahead), and note limitations (large base64 photos increase localStorage size, service worker caveats on Replit).
+
+Return the **full contents** of index.html, style.css, script.js, and README.md so I can copy them directly into Replit. Make sure alarm sound URL is included and the UI has the master volume and test sound controls.
