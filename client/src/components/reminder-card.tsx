@@ -24,6 +24,22 @@ export function ReminderCard({ reminder, onSnooze, onToggle, onEdit, onDelete }:
     return `${displayHour}:${minutes} ${ampm}`;
   };
 
+  const formatSnoozedTime = (date: Date) => {
+    const hours = date.getHours();
+    const minutes = date.getMinutes();
+    const ampm = hours >= 12 ? 'PM' : 'AM';
+    const displayHour = hours % 12 || 12;
+    const paddedMinutes = minutes.toString().padStart(2, '0');
+    return `${displayHour}:${paddedMinutes} ${ampm}`;
+  };
+
+  const getDisplayTime = () => {
+    if (isSnoozed && reminder.snoozedUntil) {
+      return formatSnoozedTime(reminder.snoozedUntil);
+    }
+    return formatTime(reminder.time);
+  };
+
   const handleDelete = () => {
     if (window.confirm('Are you sure you want to delete this reminder?')) {
       onDelete(reminder.id);
@@ -71,7 +87,7 @@ export function ReminderCard({ reminder, onSnooze, onToggle, onEdit, onDelete }:
                   className="text-primary font-medium"
                   data-testid={`text-reminder-time-${reminder.id}`}
                 >
-                  {formatTime(reminder.time)}
+                  {getDisplayTime()}
                 </span>
               </div>
               
