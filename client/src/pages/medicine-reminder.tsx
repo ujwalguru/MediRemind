@@ -12,6 +12,7 @@ import { ReminderAlertModal } from '@/components/reminder-alert-modal';
 import { EditReminderModal } from '@/components/edit-reminder-modal';
 import { useReminders } from '@/hooks/use-reminders';
 import { useNotifications } from '@/hooks/use-notifications';
+import { useServiceWorker } from '@/hooks/use-service-worker';
 import { useToast } from '@/hooks/use-toast';
 import { Reminder } from '@/lib/reminder-types';
 
@@ -30,6 +31,7 @@ export default function MedicineReminder() {
     exportReminders 
   } = useReminders();
   const { requestPermission, permission } = useNotifications();
+  const { isRegistered, scheduleBackgroundCheck } = useServiceWorker();
   const { toast } = useToast();
 
   // Request notification permission on mount
@@ -39,7 +41,7 @@ export default function MedicineReminder() {
         if (granted) {
           toast({
             title: "Notifications Enabled",
-            description: "You'll receive browser notifications for medicine reminders.",
+            description: "You'll receive browser notifications even when the browser is closed.",
           });
         } else {
           toast({
@@ -51,6 +53,46 @@ export default function MedicineReminder() {
       });
     }
   }, []);
+
+  // Initialize service worker for background notifications
+  useEffect(() => {
+    if (isRegistered && permission === 'granted') {
+      // Schedule background reminder checking
+      scheduleBackgroundCheck();
+      
+      toast({
+        title: "Background Notifications Ready",
+        description: "You'll receive reminders even when the browser is closed.",
+      });
+    }
+  }, [isRegistered, permission, scheduleBackgroundCheck]);
+
+  // Listen for service worker messages
+  useEffect(() => {
+    const handleServiceWorkerAction = (event: CustomEvent) => {
+      const { action, reminderId } = event.detail;
+      
+      if (action === 'snooze') {
+        snoozeReminder(reminderId);
+        toast({
+          title: "Reminder Snoozed",
+          description: "Reminder has been snoozed for 5 minutes.",
+        });
+      } else if (action === 'dismiss') {
+        dismissAlert();
+        toast({
+          title: "Reminder Dismissed",
+          description: "Reminder has been dismissed.",
+        });
+      }
+    };
+
+    window.addEventListener('sw-notification-action', handleServiceWorkerAction as EventListener);
+    
+    return () => {
+      window.removeEventListener('sw-notification-action', handleServiceWorkerAction as EventListener);
+    };
+  }, [snoozeReminder, dismissAlert, toast]);
 
   const handleExportData = () => {
     try {

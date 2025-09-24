@@ -1,0 +1,23 @@
+{
+  "name": "Medicine Reminder",
+  "short_name": "MedReminder",
+  "description": "A modern medicine reminder app with sound alerts and background notifications",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#3b82f6",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "/favicon.ico",
+      "sizes": "16x16 32x32 48x48",
+      "type": "image/x-icon"
+    }
+  ],
+  "permissions": [
+    "notifications",
+    "background-sync"
+  ],
+  "categories": ["health", "medical", "utilities"],
+  "lang": "en-US"
+}

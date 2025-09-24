@@ -23,21 +23,21 @@ export function ReminderAlertModal({ alert, onSnooze, onDismiss }: ReminderAlert
 
       // Show browser notification if permission granted
       if (permission === 'granted') {
-        const notification = showNotification(
+        showNotification(
           `Time for ${alert.reminder.name}`,
           {
             body: alert.reminder.notes || 'Medicine reminder',
             icon: alert.reminder.photo || undefined,
             tag: `reminder-${alert.reminder.id}`,
           }
-        );
-
-        if (notification) {
-          notification.onclick = () => {
-            notification.close();
-            window.focus();
-          };
-        }
+        ).then((notification) => {
+          if (notification) {
+            notification.onclick = () => {
+              notification.close();
+              window.focus();
+            };
+          }
+        });
       }
     } else {
       // Stop alarm when modal closes
